@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vura NFT — The Watch-to-Earn NFT Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT
+═══════════════════════════════════════ */
+:root {
+  --gold:        #f5c842;
+  --gold-light:  #ffe180;
+  --gold-dark:   #b8860b;
+  --green:       #4ade80;
+  --green-mid:   #22c55e;
+  --green-dark:  #166534;
+  --green-deep:  #052e16;
+  --green-light: #86efac;
+  --purple:      #a855f7;
+  --purple-dark: #7e22ce;
+  --blue:        #60a5fa;
+  --red:         #f87171;
+  --bg:          #020702;
+  --bg2:         #040e04;
+  --bg3:         #071007;
+  --surface:     rgba(74,222,128,0.03);
+  --surface2:    rgba(74,222,128,0.07);
+  --border:      rgba(74,222,128,0.12);
+  --border2:     rgba(74,222,128,0.22);
+  --text:        #dcfce7;
+  --text2:       #86efac;
+  --muted:       #4a6b55;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ═══ BG ═══ */
+.site-bg{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,222,128,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,0.025) 1px,transparent 1px);background-size:55px 55px;}
+.bg-g1{position:absolute;top:-10%;left:-5%;width:60%;height:60%;background:radial-gradient(circle,rgba(168,85,247,0.06) 0%,transparent 65%);}
+.bg-g2{position:absolute;bottom:-10%;right:-5%;width:50%;height:50%;background:radial-gradient(circle,rgba(245,200,66,0.04) 0%,transparent 65%);}
+.bg-g3{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:80%;height:60%;background:radial-gradient(ellipse,rgba(34,197,94,0.04) 0%,transparent 65%);}
+.bg-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.015) 3px,rgba(0,0,0,0.015) 4px);}
+
+/* ═══ REVEAL ═══ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(28px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* ═══ SHARED ═══ */
+.max-w{max-width:1200px;margin:0 auto;padding:0 24px;}
+section{position:relative;z-index:1;padding:90px 0;}
+.section-tag{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:12px;}
+.section-tag::before{content:'//';color:var(--muted);}
+h2.section-title{font-family:'Orbitron',monospace;font-size:clamp(24px,3.5vw,44px);font-weight:900;line-height:1.1;margin-bottom:14px;background:linear-gradient(135deg,var(--text),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.75;max-width:580px;font-weight:400;}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.5px;}
+.pill.green{background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.3);color:var(--green);}
+.pill.gold{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.25);color:var(--gold);}
+.pill.purple{background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.3);color:var(--purple);}
+.pill.blue{background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.25);color:var(--blue);}
+.pill.red{background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.25);color:var(--red);}
+
+/* ═══ BUTTONS ═══ */
+.btn-gold{padding:13px 28px;border-radius:50px;background:linear-gradient(135deg,#8b6914,#d4a017,#f5c842,#ffe180);color:#1a0a00;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-decoration:none;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 4px 22px rgba(245,200,66,0.35);transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-gold:hover{box-shadow:0 6px 32px rgba(245,200,66,0.55);transform:translateY(-2px);}
+.btn-green{padding:13px 28px;border-radius:50px;background:linear-gradient(135deg,#052e16,#14532d,#166534,#22c55e);color:#f0fdf4;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-decoration:none;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 4px 22px rgba(34,197,94,0.3);transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-green:hover{box-shadow:0 6px 32px rgba(34,197,94,0.5);transform:translateY(-2px);}
+.btn-purple{padding:13px 28px;border-radius:50px;background:linear-gradient(135deg,#4a1272,#7e22ce,#a855f7);color:#f5f3ff;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-decoration:none;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 4px 22px rgba(168,85,247,0.3);transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-purple:hover{box-shadow:0 6px 32px rgba(168,85,247,0.5);transform:translateY(-2px);}
+.btn-outline{padding:13px 28px;border-radius:50px;background:transparent;border:1px solid rgba(74,222,128,0.35);color:var(--green);font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-decoration:none;text-transform:uppercase;cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-outline:hover{background:rgba(74,222,128,0.08);border-color:var(--green);transform:translateY(-2px);}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-10px);background:rgba(2,7,2,0.97);border:1px solid var(--green);border-radius:30px;padding:10px 24px;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:2px;color:var(--green);opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:0 0 22px rgba(74,222,128,0.25);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.gold{border-color:var(--gold);color:var(--gold);box-shadow:0 0 22px rgba(245,200,66,0.3);}
+.toast.purple{border-color:var(--purple);color:var(--purple);}
+
+/* ═══ MODAL ═══ */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.28s;padding:20px;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{width:100%;max-width:480px;background:#071007;border:1px solid var(--border2);border-radius:20px;padding:0;transform:scale(0.95);transition:transform 0.28s;max-height:90vh;overflow-y:auto;}
+.modal::-webkit-scrollbar{display:none;}
+.overlay.open .modal{transform:scale(1);}
+.modal-hdr{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--green);}
+.modal-close{width:32px;height:32px;border-radius:50%;background:rgba(74,222,128,0.08);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);transition:all 0.2s;}
+.modal-close:hover{border-color:var(--green);color:var(--green);}
+.modal-body{padding:22px 24px 28px;}
+/* Modal field */
+.mfield{margin-bottom:16px;}
+.mfield label{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.mfield input,.mfield select,.mfield textarea{width:100%;background:rgba(74,222,128,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Syne',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color 0.2s;}
+.mfield input:focus,.mfield select:focus,.mfield textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(74,222,128,0.08);}
+.mfield input::placeholder,.mfield textarea::placeholder{color:var(--muted);}
+.mfield select option{background:#071007;}
+.mfield textarea{resize:none;min-height:90px;}
+.mfee-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.mfee-row:last-child{border-bottom:none;padding-top:10px;}
+.mfee-label{font-size:13px;color:var(--muted);}
+.mfee-val{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--gold);}
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(2,7,2,0.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 5%;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-coin{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbe0 0%,#f5c842 12%,#d4a017 28%,#8b6310 50%,#5c3f08 70%,#8b6310 85%,#f5c842 100%);box-shadow:0 0 0 1.5px #5c3f08,0 0 0 3px #f5c842,0 0 0 4.5px #8b6310,0 0 12px rgba(245,200,66,0.35);padding:2.5px;display:flex;align-items:center;justify-content:center;}
+.nav-coin-inner{width:100%;height:100%;border-radius:50%;background:#0a150a;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.nav-coin-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.nav-logo-text{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:0.5px;text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{color:var(--green);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-balance{display:flex;align-items:center;gap:6px;background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.3);border-radius:20px;padding:6px 14px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--gold);}
+.nb-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 1.8s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.nav-connect-btn{padding:9px 20px;border-radius:20px;background:linear-gradient(135deg,#052e16,#22c55e);color:#f0fdf4;font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1px;border:none;cursor:pointer;box-shadow:0 0 16px rgba(34,197,94,0.25);transition:all 0.2s;}
+.nav-connect-btn:hover{box-shadow:0 0 24px rgba(34,197,94,0.45);}
+.nav-mobile{display:none;background:none;border:none;color:var(--green);font-size:22px;cursor:pointer;}
+
+/* ══════════════════════════════════════
+   TICKER BAR
+══════════════════════════════════════ */
+.ticker{margin-top:68px;background:rgba(5,46,22,0.35);border-bottom:1px solid rgba(74,222,128,0.1);padding:9px 0;overflow:hidden;position:relative;z-index:1;}
+.ticker-track{display:flex;gap:55px;white-space:nowrap;animation:ticker-scroll 28s linear infinite;}
+.ti{display:flex;align-items:center;gap:8px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:11px;}
+.ti-name{color:var(--muted);}
+.ti-val{color:var(--text);font-weight:500;}
+.ti-up{color:var(--green);}
+.ti-dn{color:var(--red);}
+@keyframes ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════ */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:100px 5% 60px;
+  overflow:hidden;
+}
+.hero-grid{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+}
+.hero-left{}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.25);border-radius:30px;padding:6px 16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--purple);text-transform:uppercase;margin-bottom:20px;}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:blink 2s ease-in-out infinite;}
+.hero-h1{font-family:'Orbitron',monospace;font-size:clamp(32px,4.5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-1px;margin-bottom:10px;}
+.hero-h1 .g{background:linear-gradient(135deg,var(--gold-light),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero-h1 .p{background:linear-gradient(135deg,#c4b5fd,var(--purple),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.hero-sub{font-size:16px;color:var(--text2);line-height:1.75;margin:18px 0 28px;max-width:500px;}
+.hero-sub strong{color:var(--green);}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.hs-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+.hs-val{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--green);display:block;margin-bottom:4px;}
+.hs-lbl{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* Hero right — featured NFTs showcase */
+.hero-right{position:relative;display:flex;flex-direction:column;gap:12px;}
+.hero-nft-featured{
+  border-radius:20px;overflow:hidden;border:1px solid var(--border2);
+  background:var(--bg3);cursor:pointer;transition:all 0.3s;position:relative;
+}
+.hero-nft-featured:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,0.4),0 0 30px rgba(168,85,247,0.1);}
+.hnf-art{height:260px;display:flex;align-items:center;justify-content:center;font-size:90px;position:relative;overflow:hidden;}
+.hnf-art-bg{position:absolute;inset:0;}
+.hnf-art-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,7,0.9) 0%,transparent 60%);}
+.hnf-content{padding:16px 18px;}
+.hnf-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.hnf-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);}
+.hnf-price{font-family:'Orbitron',monospace;font-size:16px;font-weight:900;color:var(--gold);}
+.hnf-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted);}
+/* Small NFT strip */
+.hero-nft-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.hns-card{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--bg3);cursor:pointer;transition:all 0.25s;}
+.hns-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.hns-art{height:90px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden;}
+.hns-info{padding:8px 10px;}
+.hns-name{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;color:var(--text);letter-spacing:0.5px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hns-price{font-family:'Orbitron',monospace;font-size:10px;color:var(--gold);}
+
+/* ══════════════════════════════════════
+   STATS BAND
+══════════════════════════════════════ */
+.stats-band{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--border);background:rgba(255,255,255,0.02);
+}
+.sb-item{padding:28px 24px;text-align:center;border-right:1px solid var(--border);}
+.sb-item:last-child{border-right:none;}
+.sb-val{font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:var(--green);display:block;margin-bottom:5px;filter:drop-shadow(0 0 12px rgba(74,222,128,0.3));}
+.sb-lbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+/* ══════════════════════════════════════
+   TOP COLLECTIONS
+══════════════════════════════════════ */
+#collections{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 60%,var(--bg) 100%);}
+.collections-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;}
+.coll-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;cursor:pointer;transition:all 0.3s;
+}
+.coll-card:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 20px 45px rgba(0,0,0,0.35);}
+.cc-banner{height:120px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.cc-banner-bg{position:absolute;inset:0;}
+.cc-banner-emoji{font-size:50px;position:relative;z-index:1;filter:drop-shadow(0 4px 14px rgba(0,0,0,0.5));}
+.cc-body{padding:16px 18px;}
+.cc-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.cc-creator{font-size:11px;color:var(--muted);margin-bottom:12px;}
+.cc-creator span{color:var(--green);}
+.cc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-top:12px;border-top:1px solid var(--border);}
+.cc-stat-val{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--gold);display:block;margin-bottom:2px;}
+.cc-stat-lbl{font-size:8px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* ══════════════════════════════════════
+   NFT EXPLORE GRID
+══════════════════════════════════════ */
+#explore{padding:90px 0;}
+.explore-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:32px;}
+.search-input-wrap{flex:1;min-width:200px;display:flex;align-items:center;gap:10px;background:rgba(74,222,128,0.04);border:1px solid var(--border2);border-radius:12px;padding:11px 16px;}
+.search-input-wrap input{flex:1;background:transparent;border:none;outline:none;font-family:'Syne',sans-serif;font-size:14px;color:var(--text);}
+.search-input-wrap input::placeholder{color:var(--muted);}
+.filter-btn{padding:10px 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.filter-btn:hover,.filter-btn.active{border-color:rgba(74,222,128,0.35);background:rgba(74,222,128,0.1);color:var(--green);}
+.sort-select{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);font-family:'Syne',sans-serif;font-size:13px;color:var(--text);outline:none;cursor:pointer;}
+.sort-select option{background:var(--bg3);}
+
+/* NFT Grid */
+.nft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.nft-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;cursor:pointer;transition:all 0.25s;
+}
+.nft-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 14px 35px rgba(0,0,0,0.4),0 0 20px rgba(168,85,247,0.07);}
+.nft-art{height:190px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.nft-art-bg{position:absolute;inset:0;}
+.nft-emoji{font-size:62px;position:relative;z-index:1;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.5));}
+.nft-art-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,14,4,0.85) 0%,transparent 55%);}
+.rarity-badge{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:20px;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.rarity-badge.legendary{background:rgba(245,200,66,0.9);color:#1a0a00;}
+.rarity-badge.epic{background:rgba(168,85,247,0.85);color:white;}
+.rarity-badge.rare{background:rgba(96,165,250,0.85);color:white;}
+.rarity-badge.common{background:rgba(74,222,128,0.8);color:#050a05;}
+.nft-like{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all 0.2s;}
+.nft-like:hover{background:rgba(248,113,113,0.25);}
+.nft-like.liked{background:rgba(248,113,113,0.25);border-color:rgba(248,113,113,0.5);}
+.on-sale{position:absolute;bottom:10px;left:10px;background:rgba(74,222,128,0.15);border:1px solid rgba(74,222,128,0.35);border-radius:20px;padding:2px 9px;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;color:var(--green);}
+.nft-info{padding:12px 14px 14px;}
+.nft-name{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nft-coll{font-size:10px;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:4px;}
+.nft-coll-verified{color:var(--green);}
+.nft-price-row{display:flex;align-items:center;justify-content:space-between;}
+.nft-price{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--gold);}
+.nft-buy-btn{padding:5px 12px;border-radius:8px;background:linear-gradient(135deg,#052e16,#22c55e);border:none;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:1px;color:#f0fdf4;cursor:pointer;transition:all 0.2s;}
+.nft-buy-btn:hover{box-shadow:0 0 12px rgba(34,197,94,0.4);}
+.load-more-btn{display:block;margin:32px auto 0;padding:14px 36px;border-radius:50px;border:1px solid var(--border2);background:transparent;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--green);cursor:pointer;transition:all 0.2s;}
+.load-more-btn:hover{background:rgba(74,222,128,0.08);}
+
+/* ══════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════ */
+#how{background:var(--bg2);}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px;}
+.how-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 22px;position:relative;overflow:hidden;transition:all 0.3s;}
+.how-card::before{content:'';position:absolute;top:-30%;right:-20%;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,0.06),transparent 65%);pointer-events:none;}
+.how-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.how-num{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--border2);letter-spacing:2px;margin-bottom:14px;}
+.how-icon{font-size:38px;margin-bottom:14px;display:block;}
+.how-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:0.5px;}
+.how-desc{font-size:13px;color:var(--text2);line-height:1.7;}
+
+/* ══════════════════════════════════════
+   CREATE / MINT SECTION
+══════════════════════════════════════ */
+#create{padding:90px 0;}
+.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:50px;}
+.create-left{}
+.create-card{background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(5,46,22,0.4));border:1px solid rgba(168,85,247,0.2);border-radius:24px;padding:32px;position:relative;overflow:hidden;}
+.create-card::before{content:'';position:absolute;top:-50%;right:-30%;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,0.1),transparent 65%);}
+.create-features{display:flex;flex-direction:column;gap:14px;margin-top:22px;}
+.create-feat{display:flex;align-items:flex-start;gap:12px;}
+.cf-icon{width:40px;height:40px;border-radius:12px;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cf-info{}
+.cf-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.cf-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+/* Mint form card */
+.mint-form-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;}
+.mint-upload-area{width:100%;height:160px;border-radius:14px;border:2px dashed rgba(74,222,128,0.25);background:rgba(74,222,128,0.03);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;margin-bottom:20px;position:relative;overflow:hidden;}
+.mint-upload-area:hover{border-color:rgba(74,222,128,0.45);background:rgba(74,222,128,0.05);}
+.mua-preview{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;display:none;}
+.mua-icon{font-size:32px;margin-bottom:8px;}
+.mua-text{font-size:13px;color:var(--muted);font-weight:600;}
+.mua-sub{font-size:11px;color:var(--muted);opacity:0.7;margin-top:3px;}
+/* Rarity */
+.rarity-row{display:flex;gap:8px;margin-bottom:16px;}
+.rr-item{flex:1;padding:10px 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);text-align:center;cursor:pointer;transition:all 0.2s;}
+.rr-item.sel.legendary{border-color:rgba(245,200,66,0.4);background:rgba(245,200,66,0.08);}
+.rr-item.sel.epic{border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.08);}
+.rr-item.sel.rare{border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.08);}
+.rr-item.sel.common{border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.08);}
+.rr-emoji{font-size:20px;margin-bottom:4px;}
+.rr-label{font-size:8px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:var(--muted);}
+.rr-item.sel.legendary .rr-label{color:var(--gold);}
+.rr-item.sel.epic .rr-label{color:var(--purple);}
+.rr-item.sel.rare .rr-label{color:var(--blue);}
+.rr-item.sel.common .rr-label{color:var(--green);}
+/* Fee box */
+.mint-fee-box{background:rgba(245,200,66,0.05);border:1px solid rgba(245,200,66,0.15);border-radius:10px;padding:12px 16px;margin-bottom:16px;}
+.mfb-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+.mfb-label{color:var(--muted);}
+.mfb-val{font-family:'Orbitron',monospace;font-weight:700;color:var(--gold);}
+.mfb-row.total{padding-top:8px;border-top:1px solid rgba(245,200,66,0.12);margin-top:5px;margin-bottom:0;}
+.mfb-row.total .mfb-label{color:var(--text);font-weight:600;font-size:13px;}
+
+/* ══════════════════════════════════════
+   RANKINGS TABLE
+══════════════════════════════════════ */
+#rankings{background:var(--bg2);}
+.rank-tabs{display:flex;gap:8px;margin-bottom:28px;}
+.rank-tab{padding:8px 20px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all 0.2s;}
+.rank-tab.active{background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.35);color:var(--green);}
+.rank-table{width:100%;border-collapse:collapse;}
+.rank-table th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);}
+.rank-table th:last-child,.rank-table td:last-child{text-align:right;}
+.rank-table tbody tr{cursor:pointer;transition:background 0.2s;}
+.rank-table tbody tr:hover td{background:rgba(74,222,128,0.03);}
+.rank-table td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--text2);}
+.rt-rank{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;}
+.rt-rank.r1{color:var(--gold);}
+.rt-rank.r2{color:#c0c0c0;}
+.rt-rank.r3{color:#cd7f32;}
+.rt-rank.rn{color:var(--muted);}
+.rt-coll{display:flex;align-items:center;gap:10px;}
+.rt-coll-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid var(--border);}
+.rt-coll-name{font-size:14px;font-weight:600;color:var(--text);}
+.rt-coll-items{font-size:10px;color:var(--muted);}
+.rt-vol{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--gold);}
+.rt-chg{font-size:12px;font-weight:600;}
+.rt-chg.up{color:var(--green);}
+.rt-chg.dn{color:var(--red);}
+.rt-floor{font-family:'Orbitron',monospace;font-size:12px;color:var(--text2);}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);background:var(--bg);}
+.footer-top{padding:60px 5% 44px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.fl-coin{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbe0 0%,#f5c842 12%,#d4a017 28%,#8b6310 50%,#5c3f08 70%,#8b6310 85%,#f5c842 100%);box-shadow:0 0 0 1.5px #5c3f08,0 0 0 3px #f5c842,0 0 0 4.5px #8b6310,0 0 10px rgba(245,200,66,0.3);padding:2.5px;display:flex;align-items:center;justify-content:center;}
+.fl-coin-inner{width:100%;height:100%;border-radius:50%;background:#0a150a;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.fl-coin-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.fl-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;letter-spacing:2px;background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.footer-tagline{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.footer-social{display:flex;gap:10px;}
+.fs-btn{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.fs-btn:hover{border-color:var(--green);}
+.footer-col h5{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.footer-col ul li a:hover{color:var(--green);}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 5%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:11px;color:var(--muted);}
+.footer-copy strong{color:var(--green);}
+.footer-legal{display:flex;gap:18px;}
+.footer-legal a{font-size:11px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-legal a:hover{color:var(--green);}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1024px){
+  .nft-grid{grid-template-columns:repeat(3,1fr);}
+  .how-grid{grid-template-columns:repeat(2,1fr);}
+  .collections-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .nav-mobile{display:block;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .stats-band{grid-template-columns:repeat(2,1fr);}
+  .sb-item:nth-child(2){border-right:none;}
+  .nft-grid{grid-template-columns:repeat(2,1fr);}
+  .create-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .how-grid{grid-template-columns:1fr;}
+  .collections-grid{grid-template-columns:1fr;}
+  .nft-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="site-bg"><div class="bg-grid"></div><div class="bg-g1"></div><div class="bg-g2"></div><div class="bg-g3"></div><div class="bg-scan"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- ══ BUY MODAL ══ -->
+<div class="overlay" id="overlay-buy">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">💎 BUY NFT</span>
+      <div class="modal-close" onclick="closeOverlay('overlay-buy')">✕</div>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:16px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:20px;">
+        <div style="width:70px;height:70px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--bg3);border:1px solid var(--border);" id="buy-art">🌿</div>
+        <div><div style="font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;" id="buy-name">NFT</div><div style="font-size:12px;color:var(--muted);" id="buy-coll">Collection</div><div id="buy-rarity" style="margin-top:5px;"></div></div>
+      </div>
+      <div style="background:rgba(245,200,66,0.05);border:1px solid rgba(245,200,66,0.15);border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div class="mfee-row"><span class="mfee-label">NFT Price</span><span class="mfee-val" id="buy-price">0 VT</span></div>
+        <div class="mfee-row"><span class="mfee-label">Platform Fee (2%)</span><span class="mfee-val" id="buy-fee">0 VT</span></div>
+        <div class="mfee-row" style="border-bottom:none;padding-top:12px;border-top:1px solid rgba(245,200,66,0.12);margin-top:6px;"><span style="font-size:14px;color:var(--text);font-weight:700;">Total</span><span style="font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:var(--gold);" id="buy-total">0 VT</span></div>
+      </div>
+      <div style="background:rgba(74,222,128,0.04);border:1px solid rgba(74,222,128,0.12);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:12px;color:var(--muted);">Your balance: <strong style="color:var(--green);" id="buy-bal">842.50 VT</strong> &nbsp;·&nbsp; After: <strong style="color:var(--green);" id="buy-after">—</strong></div>
+      <button class="btn-gold" style="width:100%;" onclick="confirmBuy()">💳 CONFIRM PURCHASE</button>
+      <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeOverlay('overlay-buy')">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OFFER MODAL ══ -->
+<div class="overlay" id="overlay-offer">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-title">🤝 MAKE OFFER</span><div class="modal-close" onclick="closeOverlay('overlay-offer')">✕</div></div>
+    <div class="modal-body">
+      <div class="mfield"><label>Your Offer (VT)</label><input type="number" id="offer-amt" placeholder="Enter amount in VT"></div>
+      <div class="mfield"><label>Expires In</label><select><option>24 Hours</option><option>3 Days</option><option>7 Days</option><option>30 Days</option></select></div>
+      <div style="background:rgba(74,222,128,0.04);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:12px;color:var(--muted);line-height:1.7;">Floor price: <strong style="color:var(--gold);" id="offer-floor">—</strong> · Your VT will be locked until offer is accepted or expires.</div>
+      <button class="btn-green" style="width:100%;" onclick="submitOffer()">SUBMIT OFFER</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MINT SUCCESS MODAL ══ -->
+<div class="overlay" id="overlay-minted">
+  <div class="modal">
+    <div class="modal-hdr"><span class="modal-title">🎉 MINTED!</span><div class="modal-close" onclick="closeOverlay('overlay-minted')">✕</div></div>
+    <div class="modal-body" style="text-align:center;padding:28px 24px 32px;">
+      <div style="font-size:64px;margin-bottom:14px;">🎉</div>
+      <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--green);margin-bottom:8px;">NFT MINTED!</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:6px;" id="minted-name">Your NFT is live</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:22px;" id="minted-tx">TX: 0x—</div>
+      <button class="btn-gold" style="width:100%;" onclick="closeOverlay('overlay-minted')">🏷 LIST FOR SALE</button>
+      <button class="btn-outline" style="width:100%;margin-top:10px;" onclick="closeOverlay('overlay-minted')">EXPLORE MARKETPLACE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NFT DETAIL MODAL ══ -->
+<div class="overlay" id="overlay-detail">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-hdr"><span class="modal-title" id="det-title">NFT DETAIL</span><div class="modal-close" onclick="closeOverlay('overlay-detail')">✕</div></div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+        <div>
+          <div style="height:220px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:12px;border:1px solid var(--border);position:relative;" id="det-art-wrap">
+            <div style="position:absolute;inset:0;" id="det-art-bg"></div>
+            <div id="det-emoji" style="position:relative;z-index:1;">🌿</div>
+          </div>
+          <!-- Properties -->
+          <div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;font-family:'JetBrains Mono',monospace;">Properties</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;" id="det-props"></div>
+        </div>
+        <div>
+          <div id="det-rarity-pill" style="margin-bottom:10px;"></div>
+          <div style="font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--text);margin-bottom:4px;" id="det-name">NFT Name</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:16px;" id="det-coll">Collection ✓</div>
+          <div style="background:rgba(245,200,66,0.07);border:1px solid rgba(245,200,66,0.2);border-radius:12px;padding:14px;margin-bottom:14px;">
+            <div style="font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">Current Price</div>
+            <div style="font-family:'Orbitron',monospace;font-size:26px;font-weight:900;color:var(--gold);margin-bottom:2px;" id="det-price">0 VT</div>
+            <div style="font-size:12px;color:var(--muted);" id="det-usd">≈ $0.00</div>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:14px;">
+            <div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Owner</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text);" id="det-owner">@owner</div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);" id="det-addr">VT1x...</div>
+          </div>
+          <!-- Price history -->
+          <div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;">Price History</div>
+          <div style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;" id="det-history"></div>
+          <button class="btn-gold" style="width:100%;margin-bottom:8px;" onclick="buyFromDetail()">💳 BUY NOW</button>
+          <button class="btn-outline" style="width:100%;" onclick="closeOverlay('overlay-detail');openOverlay('overlay-offer')">🤝 MAKE OFFER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE CONTENT
+══════════════════════════════════════ -->
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-coin"><div class="nav-coin-inner"><img src="/mnt/user-data/uploads/Vura_Stream_Transparent__bAckground_1.png" alt="VN"></div></div>
+    <span class="nav-logo-text">VURA NFT</span>
+  </a>
+  <div class="nav-links">
+    <a onclick="scrollTo('#explore')" class="active">Explore</a>
+    <a onclick="scrollTo('#collections')">Collections</a>
+    <a onclick="scrollTo('#create')">Create</a>
+    <a onclick="scrollTo('#rankings')">Rankings</a>
+    <a onclick="scrollTo('#how')">How it Works</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-balance"><span class="nb-dot"></span><span id="nav-balance">842.50 VT</span></div>
+    <button class="nav-connect-btn" onclick="showToast('👛 Wallet Connected!','')">🔗 CONNECT WALLET</button>
+    <button class="nav-mobile">☰</button>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ti"><span class="ti-name">$VT PRICE</span><span class="ti-val">$0.0100</span><span class="ti-up">▲ +4.38%</span></div>
+    <div class="ti"><span class="ti-name">TOTAL VOLUME</span><span class="ti-val">48,240 VT</span><span class="ti-up">↑ 24H</span></div>
+    <div class="ti"><span class="ti-name">FLOOR PRICE</span><span class="ti-val">45 VT</span><span class="ti-up">▲ +12%</span></div>
+    <div class="ti"><span class="ti-name">PLATFORM FEE</span><span class="ti-val">2% per trade</span></div>
+    <div class="ti"><span class="ti-name">TOTAL NFTs</span><span class="ti-val">12,480</span></div>
+    <div class="ti"><span class="ti-name">TRADERS</span><span class="ti-val">2,847</span><span class="ti-up">● ACTIVE</span></div>
+    <div class="ti"><span class="ti-name">NETWORK</span><span class="ti-val">BNB Chain</span></div>
+    <!-- dup -->
+    <div class="ti"><span class="ti-name">$VT PRICE</span><span class="ti-val">$0.0100</span><span class="ti-up">▲ +4.38%</span></div>
+    <div class="ti"><span class="ti-name">TOTAL VOLUME</span><span class="ti-val">48,240 VT</span><span class="ti-up">↑ 24H</span></div>
+    <div class="ti"><span class="ti-name">FLOOR PRICE</span><span class="ti-val">45 VT</span><span class="ti-up">▲ +12%</span></div>
+    <div class="ti"><span class="ti-name">PLATFORM FEE</span><span class="ti-val">2% per trade</span></div>
+    <div class="ti"><span class="ti-name">TOTAL NFTs</span><span class="ti-val">12,480</span></div>
+    <div class="ti"><span class="ti-name">TRADERS</span><span class="ti-val">2,847</span><span class="ti-up">● ACTIVE</span></div>
+    <div class="ti"><span class="ti-name">NETWORK</span><span class="ti-val">BNB Chain</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag"><span class="tag-dot"></span> Powered by $VT · BNB Chain</div>
+      <h1 class="hero-h1">
+        <span class="g">Collect.</span>
+        <span class="p">Create. Earn.</span>
+      </h1>
+      <p class="hero-sub">
+        The first NFT marketplace where <strong>every trade earns you $VT</strong>. Buy, sell, mint and collect unique digital assets. 2% fee burns $VT forever — making every NFT more valuable.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="scrollTo('#explore')">🔍 EXPLORE NFTs</button>
+        <button class="btn-purple" onclick="scrollTo('#create')">🎨 CREATE NFT</button>
+        <button class="btn-outline" onclick="scrollTo('#how')">How it Works</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-card"><span class="hs-val" id="h-counter">0</span><span class="hs-lbl">NFTs Minted</span></div>
+        <div class="hs-card"><span class="hs-val">48.2K</span><span class="hs-lbl">VT Volume</span></div>
+        <div class="hs-card"><span class="hs-val">2,847</span><span class="hs-lbl">Collectors</span></div>
+      </div>
+    </div>
+    <div class="hero-right reveal-right">
+      <!-- Featured NFT -->
+      <div class="hero-nft-featured" onclick="openNFTDetail(HERO_NFTS[0])">
+        <div class="hnf-art">
+          <div class="hnf-art-bg" style="background:linear-gradient(135deg,#052e16,#0a150a,#050810);"></div>
+          <div style="font-size:90px;position:relative;z-index:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,0.6));">💎</div>
+          <div class="hnf-art-overlay"></div>
+          <div style="position:absolute;top:12px;left:12px;" class="rarity-badge legendary">Legendary</div>
+          <div style="position:absolute;top:12px;right:12px;" class="on-sale">FOR SALE</div>
+        </div>
+        <div class="hnf-content">
+          <div class="hnf-top">
+            <div class="hnf-name">Crypto Legend #001</div>
+            <div class="hnf-price">350 VT</div>
+          </div>
+          <div class="hnf-meta">
+            <span>👤 @vura_founder</span>
+            <span>·</span>
+            <span>🤍 482 likes</span>
+            <span>·</span>
+            <span>≈ $3.50</span>
+          </div>
+        </div>
+      </div>
+      <!-- Small NFT strip -->
+      <div class="hero-nft-strip" id="hero-strip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band reveal">
+  <div class="sb-item"><span class="sb-val">12.4K</span><span class="sb-lbl">Total NFTs</span></div>
+  <div class="sb-item"><span class="sb-val">48.2K VT</span><span class="sb-lbl">24H Volume</span></div>
+  <div class="sb-item"><span class="sb-val">2,847</span><span class="sb-lbl">Active Traders</span></div>
+  <div class="sb-item"><span class="sb-val">$0.01</span><span class="sb-lbl">$VT Price</span></div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="section-tag">Top Collections</div>
+      <h2 class="section-title">Trending Collections</h2>
+      <p class="section-sub">Curated collections from the most talented creators in the Vura ecosystem.</p>
+    </div>
+    <div class="collections-grid" id="coll-grid"></div>
+  </div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore">
+  <div class="max-w">
+    <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+      <div>
+        <div class="section-tag">Marketplace</div>
+        <h2 class="section-title" style="margin-bottom:0;">Explore NFTs</h2>
+      </div>
+      <div style="font-size:12px;color:var(--muted);" id="nft-count-label">Showing all 24 items</div>
+    </div>
+    <!-- Controls -->
+    <div class="explore-controls reveal">
+      <div class="search-input-wrap">
+        <span style="font-size:16px;color:var(--muted);">🔍</span>
+        <input type="text" placeholder="Search NFTs, collections, creators..." oninput="searchNFTs(this.value)">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="filter-btn active" onclick="filterNFTs(this,'all')">All</button>
+        <button class="filter-btn" onclick="filterNFTs(this,'legendary')">👑 Legendary</button>
+        <button class="filter-btn" onclick="filterNFTs(this,'epic')">💜 Epic</button>
+        <button class="filter-btn" onclick="filterNFTs(this,'rare')">💙 Rare</button>
+        <button class="filter-btn" onclick="filterNFTs(this,'common')">💚 Common</button>
+        <button class="filter-btn" onclick="filterNFTs(this,'sale')">🏷 On Sale</button>
+      </div>
+      <select class="sort-select" onchange="sortNFTs(this.value)">
+        <option value="recent">Recently Listed</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="likes">Most Liked</option>
+      </select>
+    </div>
+    <div class="nft-grid reveal" id="nft-grid"></div>
+    <button class="load-more-btn" onclick="loadMore()">LOAD MORE →</button>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center;margin-bottom:10px;">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Start in 4 Simple Steps</h2>
+      <p class="section-sub" style="margin:0 auto;">Whether you're a collector or creator, Vura NFT makes it simple to participate in the NFT economy.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card reveal"><div class="how-num">01 — CONNECT</div><div class="how-icon">👛</div><div class="how-title">Connect Wallet</div><div class="how-desc">Connect your Vura Wallet or MetaMask. Your $VT balance loads instantly and you're ready to trade.</div></div>
+      <div class="how-card reveal"><div class="how-num">02 — EXPLORE</div><div class="how-icon">🔍</div><div class="how-title">Discover NFTs</div><div class="how-desc">Browse thousands of unique NFTs across collections. Filter by rarity, price, or collection to find your perfect piece.</div></div>
+      <div class="how-card reveal"><div class="how-num">03 — COLLECT</div><div class="how-icon">💎</div><div class="how-title">Buy or Offer</div><div class="how-desc">Buy instantly at the listed price or make an offer below floor. Every purchase is secured on BNB Chain.</div></div>
+      <div class="how-card reveal"><div class="how-num">04 — CREATE</div><div class="how-icon">🎨</div><div class="how-title">Mint Your NFT</div><div class="how-desc">Upload your artwork, set your rarity, add properties and mint to the blockchain. Earn creator royalties forever.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE -->
+<section id="create">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="section-tag">Create</div>
+      <h2 class="section-title">Mint Your NFT</h2>
+      <p class="section-sub">Turn your creativity into crypto. Mint NFTs directly on BNB Chain and earn royalties on every secondary sale — forever.</p>
+    </div>
+    <div class="create-grid" style="margin-top:44px;">
+      <div class="create-left reveal-left">
+        <div class="create-card">
+          <div class="section-tag">Why Create on Vura NFT</div>
+          <h3 style="font-family:'Orbitron',monospace;font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px;">Your Art.<br>Your Royalties. Forever.</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;">Every time your NFT is resold, you automatically receive a creator royalty. Set it once — earn it forever.</p>
+          <div class="create-features">
+            <div class="create-feat"><div class="cf-icon">⛓</div><div class="cf-info"><div class="cf-title">On-Chain Forever</div><div class="cf-desc">Your NFT lives on BNB Chain permanently. No servers. No middlemen. Truly yours.</div></div></div>
+            <div class="create-feat"><div class="cf-icon">💰</div><div class="cf-info"><div class="cf-title">Creator Royalties</div><div class="cf-desc">Earn up to 20% royalty on every resale. Automatic. No chasing payments.</div></div></div>
+            <div class="create-feat"><div class="cf-icon">🌍</div><div class="cf-info"><div class="cf-title">Global Audience</div><div class="cf-desc">Access 2,847+ active collectors across the Vura ecosystem immediately.</div></div></div>
+            <div class="create-feat"><div class="cf-icon">🔥</div><div class="cf-info"><div class="cf-title">Burns $VT</div><div class="cf-desc">Every mint fee burns $VT — reducing supply, increasing value for the whole community.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="mint-form-card">
+          <div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--green);margin-bottom:18px;">🎨 MINT YOUR NFT</div>
+          <!-- Upload -->
+          <div class="mint-upload-area" onclick="pickWebArt()" id="web-upload">
+            <div class="mua-preview" id="web-preview"></div>
+            <div id="web-placeholder"><div class="mua-icon">🖼</div><div class="mua-text">Upload Artwork</div><div class="mua-sub">PNG · JPG · GIF · MP4 · Max 50MB</div></div>
+          </div>
+          <!-- Rarity -->
+          <div style="font-size:10px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Rarity Tier</div>
+          <div class="rarity-row">
+            <div class="rr-item common sel" onclick="selRarity(this,'common')"><div class="rr-emoji">💚</div><div class="rr-label">Common</div></div>
+            <div class="rr-item rare" onclick="selRarity(this,'rare')"><div class="rr-emoji">💙</div><div class="rr-label">Rare</div></div>
+            <div class="rr-item epic" onclick="selRarity(this,'epic')"><div class="rr-emoji">💜</div><div class="rr-label">Epic</div></div>
+            <div class="rr-item legendary" onclick="selRarity(this,'legendary')"><div class="rr-emoji">👑</div><div class="rr-label">Legendary</div></div>
+          </div>
+          <!-- Fields -->
+          <div class="mfield"><label>NFT Name</label><input type="text" id="web-name" placeholder="e.g. Vura Genesis #001"></div>
+          <div class="mfield"><label>Description</label><textarea id="web-desc" placeholder="Tell the story behind your NFT..."></textarea></div>
+          <div class="mfield"><label>Collection</label>
+            <select><option>Vura Genesis</option><option>Green Eye Series</option><option>Block Pioneers</option><option>Crypto Legends</option><option>+ Create New</option></select>
+          </div>
+          <div class="mfield"><label>Creator Royalty: <span id="web-royalty-val" style="color:var(--green);">5%</span></label>
+            <input type="range" style="width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:rgba(74,222,128,0.15);outline:none;margin-top:8px;" min="0" max="20" value="5" oninput="document.getElementById('web-royalty-val').textContent=this.value+'%'">
+          </div>
+          <!-- Fees -->
+          <div class="mint-fee-box">
+            <div class="mfb-row"><span class="mfb-label">Mint Fee</span><span class="mfb-val" id="web-fee">2 VT</span></div>
+            <div class="mfb-row"><span class="mfb-label">Gas Fee (est.)</span><span class="mfb-val">~0.001 VT</span></div>
+            <div class="mfb-row total"><span class="mfb-label">Total Cost</span><span class="mfb-val" id="web-total">2.001 VT</span></div>
+          </div>
+          <button class="btn-purple" style="width:100%;" onclick="mintNFT()">✨ MINT TO BLOCKCHAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKINGS -->
+<section id="rankings">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="section-tag">Rankings</div>
+      <h2 class="section-title">Top Collections by Volume</h2>
+    </div>
+    <div class="rank-tabs reveal" id="rank-tabs">
+      <div class="rank-tab active" onclick="switchRank(this,'24h')">24 Hours</div>
+      <div class="rank-tab" onclick="switchRank(this,'7d')">7 Days</div>
+      <div class="rank-tab" onclick="switchRank(this,'30d')">30 Days</div>
+      <div class="rank-tab" onclick="switchRank(this,'all')">All Time</div>
+    </div>
+    <div class="reveal">
+      <table class="rank-table">
+        <thead><tr>
+          <th>#</th><th>Collection</th><th>Volume</th><th>24H Change</th><th>Floor</th><th>Items</th>
+        </tr></thead>
+        <tbody id="rank-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="fl-coin"><div class="fl-coin-inner"><img src="/mnt/user-data/uploads/Vura_Stream_Transparent__bAckground_1.png" alt="VN"></div></div>
+        <span class="fl-name">VURA NFT</span>
+      </div>
+      <p class="footer-tagline">The first Watch-to-Earn NFT marketplace. Every trade burns $VT — making every NFT more valuable over time.</p>
+      <div class="footer-social">
+        <div class="fs-btn" onclick="showToast('✈️ Telegram','')">✈️</div>
+        <div class="fs-btn" onclick="showToast('𝕏 Twitter','')">𝕏</div>
+        <div class="fs-btn" onclick="showToast('💬 Discord','')">💬</div>
+        <div class="fs-btn" onclick="showToast('📸 Instagram','')">📸</div>
+      </div>
+    </div>
+    <div class="footer-col"><h5>Marketplace</h5><ul>
+      <li><a onclick="scrollTo('#explore')">Explore NFTs</a></li>
+      <li><a onclick="scrollTo('#collections')">Collections</a></li>
+      <li><a onclick="scrollTo('#rankings')">Rankings</a></li>
+      <li><a onclick="scrollTo('#create')">Create NFT</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Ecosystem</h5><ul>
+      <li><a onclick="showToast('⛏ Mining App','')">Vura Mining App</a></li>
+      <li><a onclick="showToast('👛 Wallet','')">Vura Wallet</a></li>
+      <li><a onclick="showToast('📺 Stream','')">Vura Stream</a></li>
+      <li><a onclick="showToast('🎮 Play','')">Vura Play</a></li>
+      <li><a onclick="showToast('🌐 Website','')">Vura Token</a></li>
+    </ul></div>
+    <div class="footer-col"><h5>Support</h5><ul>
+      <li><a>Documentation</a></li>
+      <li><a>Help Center</a></li>
+      <li><a>Smart Contract</a></li>
+      <li><a>Report Issue</a></li>
+      <li><a href="https://t.me/VuraOfficial">Telegram</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025–2027 <strong>Vura NFT</strong>. Powered by <strong>$VT</strong> on BNB Chain. All rights reserved.</div>
+    <div class="footer-legal"><a>Privacy Policy</a><a>Terms of Service</a><a>Risk Disclaimer</a></div>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+let vtBalance = 842.50;
+let currentNFT = null;
+let webRarity = 'common';
+let webArtIdx = 0;
+const ARTS = ['🌿','⚡','🌊','🔥','🌙','⭐','💎','🦋','🐉','🦁','🌺','🏔','🌈','🦅','🎭','🌸','🔮','🦊','🎪','🌴','🦄','🌵','🏝','🌀'];
+const COLLS = [
+  { name:'Vura Genesis',     emoji:'🌿', bg:'linear-gradient(135deg,#052e16,#0a150a)', floor:'120 VT', vol:'14,280 VT', items:100, chg:'+24.5%', up:true, creator:'@vura_founder' },
+  { name:'Crypto Legends',   emoji:'💎', bg:'linear-gradient(135deg,#1a1a0a,#0a0a03)', floor:'200 VT', vol:'11,420 VT', items:25,  chg:'+18.2%', up:true, creator:'@legend_maker' },
+  { name:'Green Eye Series', emoji:'👁', bg:'linear-gradient(135deg,#0a0a2a,#050510)', floor:'85 VT',  vol:'8,640 VT',  items:50,  chg:'-5.1%',  up:false,creator:'@eye_artist' },
+  { name:'Block Pioneers',   emoji:'⚡', bg:'linear-gradient(135deg,#1a0a0a,#0a0303)', floor:'65 VT',  vol:'7,200 VT',  items:200, chg:'+31.7%', up:true, creator:'@block_pro' },
+  { name:'Vura Origins',     emoji:'🔮', bg:'linear-gradient(135deg,#1a0a1a,#050308)', floor:'45 VT',  vol:'4,100 VT',  items:500, chg:'+8.9%',  up:true, creator:'@origin_art' },
+  { name:'Shadow Wolves',    emoji:'🐺', bg:'linear-gradient(135deg,#0a0a0a,#050505)', floor:'30 VT',  vol:'1,800 VT',  items:888, chg:'-12.4%', up:false,creator:'@wolf_pack' },
+];
+
+const PROPS_POOL = {
+  Background:['Dark Forest','Neon Void','Gold Mist','Purple Haze','Cyber Space'],
+  Eyes:['Glow Green','Sapphire Blue','Gold Iris','Red Flame','Digital White'],
+  Body:['Carbon','Holographic','Diamond','Emerald','Obsidian'],
+  Aura:['Legendary','Mythic','Ethereal','Cosmic','Void'],
+};
+
+function makeNFTs(n=24) {
+  const rarities=['legendary','epic','rare','rare','common','common','common'];
+  return Array.from({length:n},(_,i)=>{
+    const coll=COLLS[i%COLLS.length];
+    const rarity=rarities[Math.floor(Math.random()*rarities.length)];
+    const price={legendary:180+Math.floor(Math.random()*200),epic:70+Math.floor(Math.random()*80),rare:30+Math.floor(Math.random()*40),common:5+Math.floor(Math.random()*20)}[rarity];
+    const props={};
+    Object.keys(PROPS_POOL).forEach(k=>{props[k]=PROPS_POOL[k][Math.floor(Math.random()*PROPS_POOL[k].length)];});
+    return {
+      id:i+1, name:`${coll.name} #${String(i+1).padStart(3,'0')}`,
+      collection:coll.name, collBg:coll.bg, collEmoji:coll.emoji,
+      art:ARTS[i%ARTS.length], rarity, price, onSale:Math.random()>0.3,
+      likes:Math.floor(Math.random()*600), liked:false,
+      owner:['@alice_vt','@bob_nft','@whale_k','@nft_pro','@vura_fan'][i%5],
+      ownerAddr:'VT1x'+Math.random().toString(36).substring(2,8)+'...'+Math.floor(Math.random()*9999),
+      ownerColor:['#1d4ed8','#166534','#7e22ce','#9d174d','#14532d'][i%5],
+      props,
+      priceHistory:[
+        {p:Math.floor(price*0.7),d:'30d'},{p:Math.floor(price*0.85),d:'14d'},
+        {p:Math.floor(price*0.95),d:'7d'},{p:price,d:'Now'}
+      ]
+    };
+  });
+}
+
+let ALL_NFTS = makeNFTs(24);
+const HERO_NFTS = ALL_NFTS.slice(0,4);
+
+// ══════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════
+function rarityColor(r){return{legendary:'var(--gold)',epic:'var(--purple)',rare:'var(--blue)',common:'var(--green)'}[r]||'var(--green)';}
+
+function renderNFTs(nfts) {
+  document.getElementById('nft-count-label').textContent = `Showing ${nfts.length} items`;
+  document.getElementById('nft-grid').innerHTML = nfts.map(n=>`
+    <div class="nft-card" onclick="openDetail(${n.id})">
+      <div class="nft-art">
+        <div class="nft-art-bg" style="background:${n.collBg};"></div>
+        <div class="nft-emoji">${n.art}</div>
+        <div class="nft-art-overlay"></div>
+        <div class="rarity-badge ${n.rarity}">${n.rarity}</div>
+        <div class="nft-like ${n.liked?'liked':''}" onclick="toggleLike(event,${n.id})">${n.liked?'❤️':'🤍'}</div>
+        ${n.onSale?'<div class="on-sale">FOR SALE</div>':''}
+      </div>
+      <div class="nft-info">
+        <div class="nft-name">${n.name}</div>
+        <div class="nft-coll">${n.collEmoji} ${n.collection} <span class="nft-coll-verified">✓</span></div>
+        <div class="nft-price-row">
+          <div class="nft-price">${n.price} VT</div>
+          ${n.onSale?`<button class="nft-buy-btn" onclick="event.stopPropagation();quickBuy(${n.id})">BUY</button>`:`<span style="font-size:9px;color:var(--muted);">🤍 ${n.likes}</span>`}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderCollections() {
+  document.getElementById('coll-grid').innerHTML = COLLS.map(c=>`
+    <div class="coll-card reveal" onclick="filterByCollection('${c.name}')">
+      <div class="cc-banner"><div class="cc-banner-bg" style="background:${c.bg};"></div><div class="cc-banner-emoji">${c.emoji}</div></div>
+      <div class="cc-body">
+        <div class="cc-name">${c.name}</div>
+        <div class="cc-creator">by <span>${c.creator}</span> · ${c.items} items</div>
+        <div class="cc-stats">
+          <div><span class="cc-stat-val">${c.floor}</span><span class="cc-stat-lbl">Floor</span></div>
+          <div><span class="cc-stat-val">${c.vol}</span><span class="cc-stat-lbl">Volume</span></div>
+          <div><span class="cc-stat-val" style="color:${c.up?'var(--green)':'var(--red)'}">${c.chg}</span><span class="cc-stat-lbl">24H</span></div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderHeroStrip() {
+  document.getElementById('hero-strip').innerHTML = HERO_NFTS.slice(1,4).map(n=>`
+    <div class="hns-card" onclick="openDetail(${n.id})">
+      <div class="hns-art" style="background:${n.collBg};"><span style="font-size:36px;position:relative;z-index:1;">${n.art}</span></div>
+      <div class="hns-info">
+        <div class="hns-name">${n.name}</div>
+        <div class="hns-price">${n.price} VT</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderRankings() {
+  document.getElementById('rank-tbody').innerHTML = COLLS.map((c,i)=>`
+    <tr onclick="filterByCollection('${c.name}')">
+      <td><span class="rt-rank ${i<3?'r'+(i+1):'rn'}">${i<3?['🥇','🥈','🥉'][i]:i+1}</span></td>
+      <td><div class="rt-coll"><div class="rt-coll-icon" style="background:${c.bg};">${c.emoji}</div><div><div class="rt-coll-name">${c.name}</div><div class="rt-coll-items">${c.items} items</div></div></div></td>
+      <td><span class="rt-vol">${c.vol}</span></td>
+      <td><span class="rt-chg ${c.up?'up':'dn'}">${c.chg}</span></td>
+      <td><span class="rt-floor">${c.floor}</span></td>
+      <td><span style="color:var(--muted);">${c.items}</span></td>
+    </tr>`).join('');
+}
+
+// ══════════════════════════════════════
+// NFT DETAIL
+// ══════════════════════════════════════
+function openDetail(id) {
+  const n=ALL_NFTS.find(x=>x.id===id);
+  if(!n) return;
+  currentNFT=n;
+  document.getElementById('det-title').textContent=n.name;
+  document.getElementById('det-emoji').textContent=n.art;
+  document.getElementById('det-art-bg').style.background=n.collBg;
+  document.getElementById('det-name').textContent=n.name;
+  document.getElementById('det-coll').textContent=n.collection+' ✓';
+  document.getElementById('det-price').textContent=n.price+' VT';
+  document.getElementById('det-usd').textContent='≈ $'+(n.price*0.01).toFixed(2)+' USD';
+  document.getElementById('det-owner').textContent=n.owner;
+  document.getElementById('det-addr').textContent=n.ownerAddr;
+  const rp=document.getElementById('det-rarity-pill');
+  rp.innerHTML=`<span class="pill ${n.rarity==='rare'?'blue':n.rarity==='legendary'?'gold':n.rarity==='epic'?'purple':'green'}">${n.rarity}</span>`;
+  document.getElementById('det-history').innerHTML=n.priceHistory.map(p=>`<div style="flex-shrink:0;background:rgba(245,200,66,0.06);border:1px solid rgba(245,200,66,0.15);border-radius:8px;padding:7px 12px;text-align:center;"><div style="font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:var(--gold);">${p.p} VT</div><div style="font-size:8px;color:var(--muted);margin-top:2px;">${p.d}</div></div>`).join('');
+  document.getElementById('det-props').innerHTML=Object.entries(n.props).map(([k,v])=>`<div style="background:rgba(168,85,247,0.06);border:1px solid rgba(168,85,247,0.18);border-radius:8px;padding:7px 8px;"><div style="font-size:8px;color:var(--purple);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">${k}</div><div style="font-size:11px;font-weight:600;color:var(--text);">${v}</div></div>`).join('');
+  document.getElementById('offer-floor').textContent=n.price+' VT';
+  openOverlay('overlay-detail');
+}
+function openNFTDetail(n){ if(n) openDetail(n.id); }
+function buyFromDetail(){ closeOverlay('overlay-detail'); quickBuy(currentNFT?.id); }
+
+// ══════════════════════════════════════
+// BUY
+// ══════════════════════════════════════
+function quickBuy(id) {
+  const n=ALL_NFTS.find(x=>x.id===id);
+  if(!n){showToast('⚠ NFT not found','');return;}
+  currentNFT=n;
+  const fee=(n.price*0.02).toFixed(2);
+  const total=(n.price*1.02).toFixed(2);
+  document.getElementById('buy-art').textContent=n.art;
+  document.getElementById('buy-name').textContent=n.name;
+  document.getElementById('buy-coll').textContent=n.collection;
+  document.getElementById('buy-rarity').innerHTML=`<span class="pill ${n.rarity==='rare'?'blue':n.rarity==='legendary'?'gold':n.rarity==='epic'?'purple':'green'}">${n.rarity}</span>`;
+  document.getElementById('buy-price').textContent=n.price+' VT';
+  document.getElementById('buy-fee').textContent=fee+' VT';
+  document.getElementById('buy-total').textContent=total+' VT';
+  document.getElementById('buy-bal').textContent=vtBalance.toFixed(2)+' VT';
+  document.getElementById('buy-after').textContent=(vtBalance-parseFloat(total)).toFixed(2)+' VT';
+  openOverlay('overlay-buy');
+}
+function confirmBuy() {
+  if(!currentNFT){closeOverlay('overlay-buy');return;}
+  const total=currentNFT.price*1.02;
+  if(vtBalance<total){showToast('⚠ Insufficient VT balance','');return;}
+  vtBalance-=total;
+  updateBalance();
+  closeOverlay('overlay-buy');
+  showToast('🎉 NFT Purchased: '+currentNFT.name,'gold');
+}
+function submitOffer(){
+  const a=document.getElementById('offer-amt').value;
+  if(!a||isNaN(a)){showToast('⚠ Enter a valid amount','');return;}
+  closeOverlay('overlay-offer');
+  showToast('🤝 Offer sent: '+a+' VT','');
+}
+
+// ══════════════════════════════════════
+// LIKE
+// ══════════════════════════════════════
+function toggleLike(e,id){
+  e.stopPropagation();
+  const n=ALL_NFTS.find(x=>x.id===id);
+  if(!n)return;
+  n.liked=!n.liked;
+  n.likes+=n.liked?1:-1;
+  e.currentTarget.textContent=n.liked?'❤️':'🤍';
+  e.currentTarget.classList.toggle('liked',n.liked);
+  showToast(n.liked?'❤️ Favorited':'Removed','');
+}
+
+// ══════════════════════════════════════
+// FILTER / SORT / SEARCH
+// ══════════════════════════════════════
+function filterNFTs(el,type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  let nfts=type==='all'?ALL_NFTS:type==='sale'?ALL_NFTS.filter(n=>n.onSale):ALL_NFTS.filter(n=>n.rarity===type);
+  renderNFTs(nfts);
+}
+function filterByCollection(name){
+  renderNFTs(ALL_NFTS.filter(n=>n.collection===name));
+  scrollTo('#explore');
+}
+function searchNFTs(q){
+  if(!q){renderNFTs(ALL_NFTS);return;}
+  renderNFTs(ALL_NFTS.filter(n=>n.name.toLowerCase().includes(q.toLowerCase())||n.collection.toLowerCase().includes(q.toLowerCase())));
+}
+function sortNFTs(val){
+  let nfts=[...ALL_NFTS];
+  if(val==='price-low') nfts.sort((a,b)=>a.price-b.price);
+  else if(val==='price-high') nfts.sort((a,b)=>b.price-a.price);
+  else if(val==='likes') nfts.sort((a,b)=>b.likes-a.likes);
+  renderNFTs(nfts);
+}
+function switchRank(el){
+  document.querySelectorAll('.rank-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderRankings();
+}
+function loadMore(){
+  const more=makeNFTs(8);
+  ALL_NFTS=[...ALL_NFTS,...more];
+  renderNFTs(ALL_NFTS);
+  showToast('📦 8 more NFTs loaded','');
+}
+
+// ══════════════════════════════════════
+// MINT
+// ══════════════════════════════════════
+function pickWebArt(){
+  const art=ARTS[webArtIdx++%ARTS.length];
+  const prev=document.getElementById('web-preview');
+  const ph=document.getElementById('web-placeholder');
+  prev.textContent=art; prev.style.display='flex';
+  ph.style.display='none';
+}
+function selRarity(el,r){
+  document.querySelectorAll('.rr-item').forEach(i=>{i.className='rr-item '+i.classList[1];});
+  el.className='rr-item '+r+' sel';
+  webRarity=r;
+  const fees={common:2,rare:5,epic:10,legendary:25};
+  document.getElementById('web-fee').textContent=fees[r]+' VT';
+  document.getElementById('web-total').textContent=(fees[r]+0.001).toFixed(3)+' VT';
+}
+function mintNFT(){
+  const name=document.getElementById('web-name').value.trim();
+  if(!name){showToast('⚠ Enter NFT name','');return;}
+  const fees={common:2,rare:5,epic:10,legendary:25};
+  const fee=fees[webRarity];
+  if(vtBalance<fee){showToast('⚠ Insufficient VT balance','');return;}
+  vtBalance-=fee;
+  updateBalance();
+  const art=document.getElementById('web-preview').textContent||'🌿';
+  const newNFT={
+    id:Date.now(),name,collection:'Vura Genesis',collBg:COLLS[0].bg,collEmoji:COLLS[0].emoji,
+    art:art||'🌿',rarity:webRarity,price:fee*10,onSale:false,likes:0,liked:false,
+    owner:'@vura_miner',ownerAddr:'VT1x4a3b...9012',ownerColor:'#14532d',
+    props:{Background:'Custom',Eyes:'Creator',Body:'Original',Aura:'Genesis'},
+    priceHistory:[{p:fee*10,d:'Just minted'}]
+  };
+  ALL_NFTS.unshift(newNFT);
+  renderNFTs(ALL_NFTS);
+  document.getElementById('minted-name').textContent=`"${name}" is now live on BNB Chain`;
+  document.getElementById('minted-tx').textContent='TX: 0x'+Math.random().toString(16).substring(2,10)+'...'+Math.random().toString(16).substring(2,6);
+  document.getElementById('web-name').value='';
+  document.getElementById('web-desc').value='';
+  document.getElementById('web-preview').style.display='none';
+  document.getElementById('web-placeholder').style.display='block';
+  openOverlay('overlay-minted');
+  showToast('✨ NFT Minted!','gold');
+}
+
+// ══════════════════════════════════════
+// OVERLAY
+// ══════════════════════════════════════
+function openOverlay(id){const el=document.getElementById(id);if(el)el.classList.add('open');}
+function closeOverlay(id){const el=document.getElementById(id);if(el)el.classList.remove('open');}
+document.querySelectorAll('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});});
+
+// ══════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════
+function updateBalance(){
+  document.getElementById('nav-balance').textContent=vtBalance.toFixed(2)+' VT';
+}
+function scrollTo(sel){
+  const el=document.querySelector(sel);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+let toastT=null;
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ══════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// ══════════════════════════════════════
+// NAV ACTIVE
+// ══════════════════════════════════════
+window.addEventListener('scroll',()=>{
+  const sections=['hero','explore','collections','how','create','rankings'];
+  let current='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-120)current=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.textContent.toLowerCase().includes(current));
+  });
+});
+
+// ══════════════════════════════════════
+// COUNTER
+// ══════════════════════════════════════
+const counterEl=document.getElementById('h-counter');
+const counterObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    let c=0;const target=12480;
+    const step=Math.ceil(target/60);
+    const t=setInterval(()=>{c=Math.min(c+step,target);counterEl.textContent=c.toLocaleString();if(c>=target)clearInterval(t);},28);
+    counterObs.disconnect();
+  }
+},{threshold:0.5});
+counterObs.observe(counterEl);
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+renderNFTs(ALL_NFTS);
+renderCollections();
+renderHeroStrip();
+renderRankings();
+</script>
+</body>
+</html>
